@@ -1,10 +1,12 @@
 
-name: Build Android APK
+name: Build ChessOverlay V2 APK
 
 on:
-  push:
-    branches: [ main, master ]
   workflow_dispatch:
+  push:
+    paths:
+      - 'ChessOverlay_V2_Hybrid.zip'
+      - '.github/workflows/android.yml'
 
 permissions:
   contents: read
@@ -12,14 +14,27 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      - name: Locate and extract V2 source archive
+        shell: bash
         run: |
-          unzip -q ChessOverlay_GitHubActions_ready.zip -d source
+          ARCHIVE="$(find . -maxdepth 1 -type f -iname 'ChessOverlay_V2_Hybrid.zip' -print -quit)"
+          if [ -z "$ARCHIVE" ]; then
+            echo 'ChessOverlay_V2_Hybrid.zip was not found in repository root.' >&2
+            exit 1
+          fi
+          mkdir -p _build_source
+          unzip -q "$ARCHIVE" -d _build_source
+          PROJECT_DIR="$(find _build_source -type f -name settings.gradle.kts -printf '%h\n' | head -n 1)"
+          if [ -z "$PROJECT_DIR" ]; then
+            echo 'settings.gradle.kts was not found in the extracted archive.' >&2
+            exit 1
+          fi
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Building project at $PROJECT_DIR"
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -27,15 +42,20 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Build APK
-        working-directory: source/ChessOverlay
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        shell: bash
         run: |
+          cd "$PROJECT_DIR"
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ChessOverlay-debug-apk
-          path: source/ChessOverlay/app/build/outputs/apk/debug/app-debug.apk
+          name: ChessOverlay-V2-debug-apk
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14
