@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple original chessboard-corner glyph for the app icon foreground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 4x4 minimalist checkerboard, centered, flat design -->
+    <path android:fillColor="#ECECEC" android:pathData="M29,29h12.5v12.5h-12.5z"/>
+    <path android:fillColor="#ECECEC" android:pathData="M54,29h12.5v12.5h-12.5z"/>
+    <path android:fillColor="#ECECEC" android:pathData="M41.5,41.5h12.5v12.5h-12.5z"/>
+    <path android:fillColor="#ECECEC" android:pathData="M66.5,41.5h12.5v12.5h-12.5z"/>
+    <path android:fillColor="#ECECEC" android:pathData="M29,54h12.5v12.5h-12.5z"/>
+    <path android:fillColor="#ECECEC" android:pathData="M54,54h12.5v12.5h-12.5z"/>
+    <path android:fillColor="#ECECEC" android:pathData="M41.5,66.5h12.5v12.5h-12.5z"/>
+    <path android:fillColor="#ECECEC" android:pathData="M66.5,66.5h12.5v12.5h-12.5z"/>
+
+    <!-- Simple knight-silhouette accent in the center -->
+    <path
+        android:fillColor="#4C8BF5"
+        android:pathData="M50,38 C47,38 44.5,40 43.5,43 L41,52 C40.6,53.3 41.3,54.6 42.6,55 L46,56 L45,60 C44,63.5 44.2,66 46,69 L48,72 L62,72 L62,68 L58,68 C57,68 56.3,67.4 56,66.5 L55,62 L63,58 C65.3,56.9 66.5,54.3 65.8,51.8 C64.8,48.1 61.2,46 57.5,46 L57.5,43 C57.5,40.2 55.3,38 52.5,38 Z"/>
+</vector>

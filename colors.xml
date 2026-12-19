@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#15151A</color>
+    <color name="on_background">#ECECEC</color>
+    <color name="surface_variant">#232329</color>
+    <color name="accent">#6C9BF2</color>
+    <color name="accent_on">#0A0A0D</color>
+    <color name="danger">#EF5350</color>
+    <color name="overlay_bg">#CC000000</color>
+    <color name="overlay_text">#FFFFFF</color>
+</resources>

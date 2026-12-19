@@ -1,0 +1,40 @@
+<!-- res/values/strings.xml -->
+<resources>
+    <string name="app_name">Chess Overlay</string>
+    <string name="subtitle_review_tool">Alat bantu review posisi catur pasca-game. Gunakan di papan analysis/review setelah game selesai — bukan saat game sedang berlangsung.</string>
+    <string name="acc_desc">Membaca label kotak papan catur dari layar (mis. papan analysis chess.com) untuk dikonversi menjadi FEN dan dianalisis oleh engine, demi keperluan review.</string>
+
+    <string name="status_initial">Belum siap. Ikuti langkah 1\u20134 di bawah.</string>
+    <string name="status_accessibility_off">Accessibility Service belum aktif.</string>
+    <string name="status_overlay_perm_off">Izin overlay belum diberikan.</string>
+    <string name="status_ready">Semua siap. Buka papan review/analysis di chess.com, lalu tekan \"Mulai Overlay\".</string>
+    <string name="status_service_running">Overlay aktif. Buka posisi yang ingin direview, lalu ketuk bubble overlay untuk menganalisis.</string>
+    <string name="status_service_stopped">Overlay dihentikan.</string>
+
+    <string name="step1_label">1. Aktifkan Accessibility Service</string>
+    <string name="step2_label">2. Izinkan tampil di atas aplikasi lain</string>
+    <string name="step3_label">3. Alamat Stockfish bridge</string>
+    <string name="step4_label">4. Jalankan overlay</string>
+
+    <string name="btn_open_accessibility_settings">Buka Pengaturan Accessibility</string>
+    <string name="btn_overlay_permission">Beri Izin Overlay</string>
+    <string name="btn_start_overlay">Mulai Overlay</string>
+    <string name="btn_stop_overlay">Hentikan Overlay</string>
+
+    <string name="endpoint_hint">http://IP-PC-kamu:8080/uci</string>
+    <string name="endpoint_default">http://127.0.0.1:8080/uci</string>
+
+    <string name="usage_note">Catatan: endpoint di atas harus menunjuk ke komputer tempat stockfish_bridge.py dijalankan. Kalau bridge jalan di HP ini sendiri (mis. lewat Termux), 127.0.0.1 sudah benar. Kalau bridge jalan di PC yang sama jaringan Wi-Fi-nya, ganti dengan alamat IP LAN PC tersebut.</string>
+
+    <string name="notif_channel_name">Overlay Analisis</string>
+    <string name="notif_title">Chess Overlay</string>
+    <string name="notif_text_idle">Aktif \u2014 ketuk bubble untuk menganalisis posisi</string>
+    <string name="notif_text_analyzing">Menganalisis posisi\u2026</string>
+
+    <string name="overlay_idle_text">Analisis</string>
+    <string name="overlay_error_no_accessibility">Accessibility Service tidak aktif</string>
+    <string name="overlay_error_no_board">Papan catur tidak terbaca di layar ini</string>
+    <string name="overlay_error_invalid_position">Posisi tidak lengkap/valid (coba tunggu papan selesai dimuat)</string>
+    <string name="overlay_error_engine">Engine error: %1$s</string>
+    <string name="overlay_turn_guessed_suffix"> (giliran ditebak: putih)</string>
+</resources>
