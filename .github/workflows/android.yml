@@ -46,12 +46,10 @@ jobs:
         with:
           accept-android-sdk-licenses: true
 
-      - name: Accept all Android SDK licenses manually
+      - name: Accept Android Licenses
         shell: bash
         run: |
-          mkdir -p "$ANDROID_HOME/licenses" || true
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
-          yes | "$ANDROID_HOME/tools/bin/sdkmanager" --licenses || true
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses
 
       - name: Build debug APK
         shell: bash
